@@ -1,0 +1,6 @@
+{
+  "name": "Feishu",
+  "description": "Feishu Message",
+  "version": "0.0.1",
+  "match": "https://*.feishu.cn/*"
+}

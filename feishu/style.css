@@ -1,0 +1,225 @@
+/* ==UserStyle==
+@name        Feishu Messager CSS
+@description Lark Web Style
+@version     0.0.1
+@match       https://*.feishu.cn/*
+==/UserStyle== */
+
+/* Lark Message Styles */
+
+:root {
+    /* 单位 */
+    --appRadius: 15px;
+    /*颜色配置*/
+    --appBg: #f3f3f3;
+    --appPrimary: #457ae3;
+    --appPanelBG: #fff;
+    --appPanelBorder: #eee;
+    --appNavBarColor: #000;
+    --appNavBarColor-25: #00000040;
+    --appNavBarColor-10: #00000020;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --appBg: #02040a;
+        --appPanelBG: #121212;
+        --appPanelBorder: #000;
+        --appNavBarColor: #fff;
+        --appNavBarColor-25: #ffffff40;
+        --appNavBarColor-10: #ffffff20;
+    }
+}
+
+.appLayout-content {
+    background: var(--appBg) !important;
+}
+
+/*侧边栏*/
+.appNavbar {
+    background: var(--appBg) !important;
+    color: #000 !important;
+}
+
+.navbarMenu_active {
+    background: var(--appNavBarColor-10) !important;
+}
+.navbarMenu_active:hover {
+    background: var(--appNavBarColor-10) !important;
+}
+/* 侧栏内容 */
+
+.appNavbar-search-input,
+.navbarMenu,
+.navbarMenu-icon,
+.quick-jump-enter__icon,
+.appNavbar-search-input:hover,
+.quick-jump-enter__icon:hover {
+    color: var(--appNavBarColor) !important;
+}
+
+.appNavbar-navbarMenu {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.quick-jump-enter__icon.quick-jump-modal--visible {
+    background: var(--appNavBarColor-25) !important;
+    color: var(--appNavBarColor) !important;
+}
+/* 消息栏 */
+.larklet-extension,
+#app-page-container .content-title-bar {
+    background: var(--appPanelBG) !important;
+}
+#app-page-container .content-title-bar {
+    display: none !important;
+}
+#app-page-container .content-title-bar {
+    height: 0 !important;
+}
+.larklet-extension ._4c7a1f97 {
+    border-right: 1px solid var(--appPanelBorder) !important;
+}
+.larklet-extension ._01cd2079 {
+    background: transparent !important;
+}
+
+/* 弹出菜单 */
+.ud__menu-normal,
+.quick-jump-menu {
+    border-radius: var(--appRadius) !important;
+}
+
+.ud__menu-normal-item,
+.ud__menu-normal-submenu-title,
+.quick-jump-menu__item,
+.quick-jump-menu__item:hover {
+    border-radius: calc(var(--appRadius) - 10px) !important;
+}
+
+#app-page-container > div > div > .page-content-wrapper > div {
+    height: 100% !important;
+}
+
+.ud__menu-normal-item:first-child,
+.quick-jump-menu__item:first-child,
+.quick-jump-menu__item:first-child:hover {
+    border-top-left-radius: calc(var(--appRadius) - 5px) !important;
+    border-top-right-radius: calc(var(--appRadius) - 5px) !important;
+}
+
+.ud__menu-normal-item:last-child,
+.quick-jump-menu__item:last-child,
+.quick-jump-menu__item:last-child:hover {
+    border-bottom-left-radius: calc(var(--appRadius) - 5px) !important;
+    border-bottom-right-radius: calc(var(--appRadius) - 5px) !important;
+}
+
+/* Modal 弹窗 */
+.larklet-modal-wrapper-mask {
+    backdrop-filter: blur(10px) !important;
+}
+.serp-container.modal {
+    border-radius: var(--appRadius) !important;
+}
+.larklet-modal-extension {
+    box-shadow: none;
+    border-radius: var(--appRadius) !important;
+}
+.page-view-messenger {
+    border-radius: var(--appRadius) !important;
+}
+
+/* 隐藏提示下载桌面 APP 的按钮*/
+.navItem-download {
+    display: none !important;
+}
+
+.navItem-userAuthList-hasDownloadIcon {
+    bottom: 0 !important;
+}
+
+.feedback-container-layout {
+    display: none !important;
+}
+
+.page-content-wrapper {
+    border-radius: var(--appRadius) !important;
+}
+
+.appLayout-content > div {
+    border-radius: var(--appRadius) !important;
+    overflow: hidden !important;
+    /*background: var(--appPanelBG) !important;*/
+}
+.appcenter-header-wrap {
+    border-bottom: 1px solid var(--appPanelBorder) !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.appcenter-guide-item {
+    padding: 20px 8px !important;
+    /*height: 30px !important;*/
+    border-radius: 50rem !important;
+}
+.appcenter-card-wrap,
+.appcenter-add-card {
+    border-radius: var(--appRadius) !important;
+    box-shadow: none !important;
+    border: 1px solid var(--appPanelBorder) !important;
+}
+.appcenter-card-wrap:hover,
+.appcenter-add-card:hover {
+    border-color: var(--appPrimary) !important;
+}
+.larklet-modal-extension.larklet-modal-extension-no-shadow {
+    background: transparent !important;
+}
+.category-list-wrap,
+.category-list-section,
+.appcenter-header-wrap {
+    background: var(--appPanelBG) !important;
+}
+
+/*=========== 隐藏元素 ========*/
+
+.navbarMenu[data-tip="tip-space"],
+.navbarMenu[data-tip="tip-videoconference"],
+.navbarMenu[data-tip="tip-calendar"] {
+    order: 10;
+}
+
+.appcenter-guide-wrap > .appcenter-guide-item:first-child {
+    display: none !important;
+}
+
+/* PWA */
+body.lark-app-docs.pwa,
+body.lark-app-calendar {
+    border-top: 1px solid var(--appPanelBorder);
+}
+
+/* Calendar */
+.lark-app-calendar .tool-panel {
+    border-right: 1px solid var(--appPanelBorder);
+}
+
+.lark-app-calendar .mode-section {
+    border-radius: 50rem;
+}
+
+.lark-app-calendar .label-btn {
+    border-radius: 50rem !important;
+}
+
+.lark-app-calendar ._mask {
+    opacity: 1 !important;
+    background-color: rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(10px) !important;
+}
+.lark-app-calendar .fastCreateEvent {
+    border-radius: var(--appRadius) !important;
+    box-shadow: none !important;
+}
